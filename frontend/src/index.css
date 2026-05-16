@@ -1,0 +1,625 @@
+/* THEME VERSION 1.1.3 - MAROON BLUE MIX - FORCE CACHE CLEAR - ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890 */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+:root {
+  /* ======= INSTITUTIONAL CONFIG OVERRIDES (BLUE THEME) ======= */
+  --erp-college: 'pvg';
+  --erp-brand: #881f42; /* Institutional Maroon */
+  --erp-primary: #1d4ed8; /* Action Blue */
+  --erp-primary-dark: #1e40af;
+  --erp-primary-light: #3b82f6;
+  --erp-accent: #fdb90a; /* Institutional Gold */
+
+  --erp-college-icon: "/pvg-logo-custom.png";
+  --erp-college-wordmark: "/pvg-logo-custom.png";
+
+  /* ======= PREMIUM WHITE THEME VARIABLES ======= */
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #0f172a; /* Dark Navy from screenshot */
+  /* Dark Navy for sidebar */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #1d4ed8;
+  --accent-secondary: #1e40af;
+  --accent-light: #eff6ff;
+
+  --status-emerald: #059669;
+  --status-emerald-bg: #ecfdf5;
+  --status-rose: #e11d48;
+  --status-rose-bg: #fff1f2;
+  --status-amber: #d97706;
+  --status-amber-bg: #fffbeb;
+  --status-blue: #2563eb;
+  --status-blue-bg: #eff6ff;
+
+  --border-light: #e2e8f0;
+
+  --font-main: 'Outfit', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  --trans-smooth: 0.3s ease;
+}
+
+/* Force show logos - no longer needed as erp-theme.js handles this automatically in v1.1.0 */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.erp-auth-page__brand img {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+  background: white;
+  border-radius: 50%;
+  padding: 15px;
+  object-fit: contain;
+  border: 3px solid var(--erp-accent); /* Gold border from screenshot */
+}
+
+.erp-auth-page__brand {
+  background: #881f42 !important; /* Force Institutional Maroon */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.erp-auth-page__brand p {
+  opacity: 0.8;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* ======= LAYOUT STRUCTURE ======= */
+.erp-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.erp-sidebar {
+  width: 280px;
+  background: #881f42 !important; /* Force Institutional Maroon for entire sidebar */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--trans-smooth);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+}
+
+.erp-sidebar--collapsed {
+  width: 80px;
+}
+
+.erp-sidebar--collapsed .erp-sidebar__brand-text,
+.erp-sidebar--collapsed .erp-nav-item__text,
+.erp-sidebar--collapsed .erp-nav-label,
+.erp-sidebar--collapsed .erp-sidebar__user-info {
+  display: none;
+}
+
+.erp-sidebar__brand {
+  height: 90px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #881f42 !important; /* Force Institutional Maroon */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.erp-sidebar__logo {
+  width: 50px !important;
+  height: 50px !important;
+  object-fit: contain;
+  padding: 6px;
+  border-radius: 50%;
+  border: none;
+  flex-shrink: 0;
+  background: #fff !important; /* White circular background */
+}
+
+.erp-sidebar__brand-text h2 {
+  font-size: 13px !important;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+  color: #fdb90a !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.erp-sidebar__brand-text span {
+  font-size: 11px;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.erp-sidebar__nav {
+  flex: 1;
+  padding: 20px 0;
+}
+
+.erp-nav-label {
+  padding: 0 24px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.erp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-left: 4px solid transparent;
+}
+
+.erp-nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.erp-nav-item--active {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-left-color: var(--erp-brand);
+}
+
+.erp-sidebar__footer {
+  padding: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.erp-sidebar__user-info p {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.erp-sidebar__user-info span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.erp-sidebar__logout {
+  margin-left: auto;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+/* ======= TOPBAR ======= */
+.erp-topbar {
+  height: 70px;
+  background: white;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  padding: 0 32px; /* Keep at 32px to match main content padding */
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  z-index: 50;
+}
+
+.erp-topbar__btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.erp-topbar__btn:hover {
+  background: var(--bg-base);
+}
+
+/* ======= V2 PAGE HEADER (Dashboard Style) ======= */
+.erp-page-header-v2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  margin-bottom: 32px;
+}
+
+.erp-page-header-v2__left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.erp-page-header-v2__title h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.erp-page-header-v2__title p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.erp-page-header-v2__college {
+  color: var(--erp-brand);
+  font-weight: 700;
+}
+
+.erp-page-header-v2__right {
+  display: flex;
+  gap: 12px;
+}
+
+.erp-topbar__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.erp-topbar__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 1px solid var(--border-light);
+}
+
+.erp-auth-page {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  min-height: 100vh;
+}
+
+.erp-auth-page__form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc; /* Light gray from screenshot */
+  padding: 40px;
+}
+
+.erp-auth-box {
+  background: white;
+  padding: 48px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 450px;
+}
+
+.erp-auth-box h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--erp-brand); /* Institutional Maroon */
+  margin-bottom: 8px;
+}
+
+.erp-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--erp-primary) !important; /* Maroon avatar background */
+  color: white;
+  font-weight: 700;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.erp-avatar--sm {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+}
+
+.erp-avatar--md {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+
+.erp-profile-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.erp-profile-info p {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.erp-profile-info span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ======= MAIN CONTENT ======= */
+.erp-main {
+  flex: 1;
+  padding: 32px;
+  background: var(--bg-base);
+  overflow-y: auto;
+}
+
+.erp-page-header-v2-custom, .erp-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 32px !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  margin-bottom: 24px;
+}
+
+.erp-sidebar__brand-text-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.erp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.erp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.erp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 1200px) {
+  .erp-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .erp-grid-2, .erp-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.erp-page-logo {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: white;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  margin-right: 16px;
+}
+
+/* ======= UTILS ======= */
+.erp-btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-main);
+}
+
+.erp-btn--primary {
+  background: var(--erp-primary) !important;
+  color: white;
+}
+
+.erp-btn--primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+.erp-topbar__breadcrumb i {
+  color: #94a3b8;
+  margin: 0 10px;
+}
+
+.erp-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--erp-primary); /* Action Blue dot */
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* ======= STAT CARDS ======= */
+.erp-stat-card {
+  background: white;
+  padding: 16px 24px !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center !important;
+  flex-direction: row !important;
+  gap: 16px !important;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.erp-stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.erp-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--erp-brand);
+}
+
+.erp-stat-card--success::before {
+  background: var(--status-emerald);
+}
+
+.erp-stat-card--warning::before {
+  background: var(--status-amber);
+}
+
+.erp-stat-card--danger::before {
+  background: var(--status-rose);
+}
+
+.erp-stat-card--info::before {
+  background: var(--status-blue);
+}
+
+.erp-stat-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.erp-stat-card--primary .erp-stat-card__icon {
+  background: var(--accent-light);
+  color: var(--erp-primary);
+}
+
+.erp-stat-card--success .erp-stat-card__icon {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.erp-stat-card--warning .erp-stat-card__icon {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.erp-stat-card--danger .erp-stat-card__icon {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.erp-stat-card__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.erp-stat-card__value {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.erp-card__action {
+  background: var(--accent-light);
+  color: var(--erp-primary);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.erp-card__action:hover {
+  background: var(--erp-primary);
+  color: white;
+}
+
+/* ======= UTILITIES ======= */
+.erp-mt-2 { margin-top: 8px; }
+.erp-mt-4 { margin-top: 16px; }
+.erp-mt-6 { margin-top: 24px; }
+.erp-mt-8 { margin-top: 32px; }
+.erp-mt-12 { margin-top: 48px; }
+
+.erp-animate-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.erp-theme-v1-2 { display: block; }

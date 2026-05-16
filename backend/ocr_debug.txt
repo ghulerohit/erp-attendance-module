@@ -1,0 +1,20 @@
+Raw Matches: ['Match: 25/26/None', 'Match: 1/4/2026', 'Match: 2/4/2026', 'Match: 3/4/2026', 'Match: 4/4/2026', 'Match: 5/4/2026', 'Match: 6/4/2026']
+Detected Dates: [datetime.date(2026, 4, 1), datetime.date(2026, 4, 2), datetime.date(2026, 4, 3), datetime.date(2026, 4, 4), datetime.date(2026, 4, 5), datetime.date(2026, 4, 6)]
+
+Pooja Kumari Malhotra
+
+PVG's College of Science & Commerce, Pune-09
+‘Class: SY Subject Name: JAVA
+Academic Year: 2025-26 Teacher Name: VANITA MASAKE
+Roll No. Student Name 1/4/2026 2/4/2026 3/4/2026 4/4/2026 5/4/2026 6/4/2026
+1  Sunny Kumari Deol Ss SoS L<Ep— SE
+2  Monu Kumar Verma ewe Nuon Neon New
+3 'S Kumari Deshmukh Shite Stee Ark 4 i you
+4 Vikram Kumar Rathod OltoA Aba Vrel VU Us Podhedl V~ Rothe =|
+5 Anjali Kumari lyer <p — ~o— j o— 4eo— ke
+6 Suresh Kumar Gupta ADS Aepyele Ae Aye
+ef
+8
+
+Deepak Kumar Kulkarni
+
